@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Build | AI לעסק קטן: יותר זמן, פחות עבודה ידנית</title>
+<meta name="robots" content="index,follow"><meta name="description" content="רוצים מערכת או כלי AI לעסק? אנחנו מאפיינים, בונים ומטמיעים: צ'אטבוטים, אוטומציות, סוכני AI ומערכות מותאמות. גם לעסקים קטנים וגם לארגונים. שיחת היכרות חינם.">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#131a31;--line:#243056;--txt:#eef1fb;--mut:#9aa6c9;--acc:#4f8cff;--acc2:#22d3a6;--warn:#ffb020}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;font-size:17px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.15;font-weight:900}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:12px}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:680px}
+.btn{display:inline-block;padding:15px 30px;border-radius:12px;font-weight:700;background:linear-gradient(90deg,var(--acc),#6a5cff);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:700;box-shadow:0 8px 30px #4f8cff40}
+.btn.alt{background:transparent;border:1px solid var(--line);box-shadow:none}
+nav{position:sticky;top:0;z-index:9;background:#0b1020e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:900;font-size:20px}.logo b{color:var(--acc2)}
+nav a.btn{padding:9px 18px;font-size:15px}
+.hero{padding:90px 0 70px;text-align:center}
+.hero .sub{margin:20px auto 32px;font-size:19px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;color:var(--mut);font-size:14px}
+.badges span{border:1px solid var(--line);padding:6px 14px;border-radius:99px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15.5px}
+.ico{font-size:28px;margin-bottom:10px}
+.pain .card{border-color:#ffb02040}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:52px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;right:22px;width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
+.price{position:relative}
+.price.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 14px 40px #4f8cff30}
+.price .tag{position:absolute;top:-12px;right:20px;background:var(--acc2);color:#04231b;font-weight:800;font-size:13px;padding:3px 12px;border-radius:99px}
+.price .amt{font-size:34px;font-weight:900;margin:6px 0}
+.price .amt small{font-size:15px;color:var(--mut);font-weight:500}
+.price ul{list-style:none;padding:0;margin:14px 0 0;color:var(--mut);font-size:15.5px}
+.price li{padding:5px 0 5px 0}.price li::before{content:"✓ ";color:var(--acc2);font-weight:800}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--mut);margin-top:10px}
+.contact{background:linear-gradient(180deg,transparent,#131a31)}
+form{display:grid;gap:12px;max-width:560px;margin:28px auto 0;text-align:right}
+input,textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#0e1530;color:var(--txt);font:inherit}
+textarea{min-height:100px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+.wa{position:fixed;bottom:18px;left:18px;background:#25d366;color:#04230f;font-weight:800;padding:13px 20px;border-radius:99px;box-shadow:0 8px 24px #0006;z-index:20}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+/* --- theme: white / black / green --- */
+:root{--bg:#ffffff;--card:#f4f7f5;--line:#e1e8e3;--txt:#0a0a0a;--mut:#56605a;--acc:#12c26d;--acc2:#0a9f55;--lime:#7dffb3}
+body{background:var(--bg);color:var(--txt)}
+.grad{background:linear-gradient(90deg,#12c26d,#7dffb3);-webkit-background-clip:text;background-clip:text;color:transparent}
+section:not(.contact) .grad{background:linear-gradient(90deg,#0a9f55,#12c26d);-webkit-background-clip:text;background-clip:text}
+.btn{background:linear-gradient(90deg,#12c26d,#2be08a);color:#04140b;box-shadow:0 8px 26px #12c26d40}
+.btn.alt{background:transparent;border:1px solid currentColor;color:inherit;box-shadow:none}
+nav{background:#000000ee;color:#fff;border-bottom:1px solid #1d2a22}
+nav .btn{color:#04140b}
+.logo b{color:#2be08a}
+.hero,.contact,footer{--bg:#050805;--card:#0d130f;--line:#1f2d24;--txt:#f5faf7;--mut:#9db0a4;color:var(--txt)}
+.hero{background:radial-gradient(circle at 50% 0,#0f3a24 0,transparent 60%),#050805}
+.hero .badges span{border-color:#25382c;color:#b9cbbf}
+.contact{background:radial-gradient(circle at 50% 100%,#0f3a24 0,transparent 60%),#050805}
+.contact input,.contact textarea,.contact select{background:#0d130f;border-color:#25382c;color:#fff}
+footer{background:#050805;border-top:1px solid #1d2a22;color:#9db0a4}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px #0000000a}
+.pain .card{border-color:var(--line)}
+.card:hover{border-color:#12c26d66}
+.steps .card::before{background:#0a0a0a;color:#2be08a}
+.price.hot{border-color:#12c26d;box-shadow:0 0 0 1px #12c26d,0 14px 40px #12c26d26}
+.price .tag{background:#0a0a0a;color:#2be08a}
+.price li::before{color:#0a9f55}
+.price .amt{color:#0a0a0a}
+.faq details{background:var(--card);border:1px solid var(--line)}
+.faq summary{color:#0a0a0a}
+input,textarea,select{background:#fff;color:#0a0a0a;border:1px solid #cfd8d2}
+.wa{background:#12c26d;color:#04140b}
+a.btn.alt{color:inherit}
+.sub{color:var(--mut)}
+section a[href="#contact"]{color:#0a9f55!important}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo">AI<b>Build</b></div>
+  <a class="btn" href="#contact">שיחת היכרות חינם</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>העסק שלכם קטן?<br><span class="grad">ה-AI שלכם יכול להיות גדול.</span></h1>
+  <p class="sub">בוט שעונה ללקוחות בוואטסאפ, אוטומציה שמטפלת בלידים והצעות מחיר, וכלים שחוסכים לכם שעות כל שבוע. בלי צוות IT ובלי תקציב ענק, במחיר סגור מראש.</p>
+  <div class="cta">
+    <a class="btn" href="#contact">קבעו שיחת היכרות חינם</a>
+    <a class="btn alt" href="#pricing">מסלולי עבודה</a>
+  </div>
+  <div class="badges"><span>💰 הצעה מותאמת וסגורה מראש</span><span>⚡ אוטומציה ראשונה תוך שבוע</span><span>🤝 בלי ידע טכני</span><span>🇮🇱 עברית מלאה</span></div>
+</div></header>
+
+<section class="pain"><div class="wrap">
+  <h2>מוכר לכם מהעסק?</h2>
+  <p class="sub">כמה דוגמאות למה שעסקים קטנים מקבלים מאיתנו:</p>
+  <div class="grid g3">
+    <div class="card"><div class="ico">📱</div><h3>אתם עונים ללקוחות כל היום בוואטסאפ</h3><p>בוט שעונה על שאלות נפוצות, קובע תורים ומעביר אליכם רק את מה שחשוב.</p></div>
+    <div class="card"><div class="ico">🧾</div><h3>הצעות מחיר וחשבוניות לוקחות שעות</h3><p>אוטומציה שמכינה ושולחת מסמכים בדקות, בלי להקליד ידנית.</p></div>
+    <div class="card"><div class="ico">📥</div><h3>לידים נופלים בין הכיסאות</h3><p>כל פנייה מגיעה ל-CRM או לגיליון, מקבלת מענה מיידי ותזכורת למעקב.</p></div>
+    <div class="card"><div class="ico">📣</div><h3>אין זמן לתוכן ולשיווק</h3><p>כלי AI שמכינים פוסטים, תשובות ודפי מוצר בסגנון של העסק.</p></div>
+    <div class="card"><div class="ico">💡</div><h3>יש רעיון ולא יודעים מאיפה להתחיל</h3><p>שיחה חינם, ואנחנו אומרים בכנות מה כדאי לבנות ומה לא.</p></div>
+    <div class="card"><div class="ico">💰</div><h3>תקציב מוגבל</h3><p>מתחילים בפתרון קטן שמחזיר את עצמו, ומרחיבים בהמשך. מחיר סגור מראש.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>מה אנחנו בונים</h2>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🚑</div><h3>חילוץ והשלמת פרויקטים</h3><p>כבר התחלתם ונתקעתם? סקירה, תיקון והשלמה עד עלייה לאוויר.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>צ'אטבוטים ועוזרים חכמים</h3><p>בוטים לוואטסאפ, אתר ושירות לקוחות, מבוססים על המידע האמיתי של העסק (RAG).</p></div>
+    <div class="card"><div class="ico">⚙️</div><h3>אוטומציות וסוכני AI</h3><p>חיבור בין מערכות, טיפול בלידים, מסמכים, דוחות ותהליכים חוזרים.</p></div>
+    <div class="card"><div class="ico">🏗️</div><h3>בנייה מאפס</h3><p>מערכות AI מותאמות לעסק: ממוצר MVP מהיר ועד פתרון ארגוני.</p></div>
+    <div class="card"><div class="ico">📉</div><h3>אופטימיזציה וחיסכון</h3><p>הפחתת עלויות מודלים, שיפור דיוק ומהירות, ניטור ואיכות.</p></div>
+    <div class="card"><div class="ico">🎓</div><h3>ייעוץ והדרכה</h3><p>אסטרטגיית AI, בחירת כלים והדרכת צוות כדי שתהיו עצמאיים.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>איך זה עובד</h2>
+  <div class="grid steps">
+    <div class="card"><h3>שיחת היכרות (חינם)</h3><p>20 דקות. מספרים מה העסק צריך, ואנחנו אומרים בכנות מה כדאי לבנות ואם AI בכלל הפתרון.</p></div>
+    <div class="card"><h3>אפיון והצעה</h3><p>מקבלים תוכנית עבודה, לוח זמנים ומחיר סגור.</p></div>
+    <div class="card"><h3>עבודה בשקיפות</h3><p>עדכונים שוטפים, דמו כל שבוע, ואתם רואים התקדמות אמיתית.</p></div>
+    <div class="card"><h3>מסירה ותמיכה</h3><p>מסירה עם תיעוד והדרכה, ותמיכה לאחר ההשקה.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>מסלולי עבודה</h2>
+  <p class="sub">אין מחירון קבוע. אחרי שיחת היכרות קצרה מקבלים הצעת מחיר מותאמת לצורך ולהיקף, סגורה מראש וללא הפתעות.</p>
+  <div class="grid">
+    <div class="card price"><h3>אפיון ואסטרטגיה</h3><div class="amt" style="font-size:22px">הצעה מותאמת</div>
+      <ul><li>מיפוי צרכים והזדמנויות AI</li><li>המלצה על כלים וארכיטקטורה</li><li>תוכנית עבודה ותמחור</li><li>שיחת ההיכרות (20 דק') חינם</li></ul></div>
+    <div class="card price hot"><span class="tag">הכי נפוץ</span><h3>בנייה מאפס</h3><div class="amt" style="font-size:22px">הצעה מותאמת</div>
+      <ul><li>אפיון ובנייה מלאה</li><li>צ'אטבוט / סוכן / אוטומציה</li><li>הדרכה ותיעוד</li><li>60 יום תמיכה</li></ul></div>
+    <div class="card price"><h3>חילוץ והשלמה</h3><div class="amt" style="font-size:22px">הצעה מותאמת</div>
+      <ul><li>תיקון והשלמה של מערכת קיימת</li><li>חיבור למערכות העסק</li><li>בדיקות ועלייה לאוויר</li><li>30 יום תמיכה</li></ul></div>
+    <div class="card price"><h3>ליווי חודשי</h3><div class="amt" style="font-size:22px">הצעה מותאמת</div>
+      <ul><li>תחזוקה וניטור</li><li>שיפורים שוטפים</li><li>שעות פיתוח כלולות</li><li>עדיפות במענה</li></ul></div>
+  </div>
+  <p class="sub" style="margin-top:22px">עסק גדול או פרויקט ארגוני? <a href="#contact" style="color:var(--acc2)">נבנה הצעה מותאמת</a>.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>שאלות נפוצות</h2>
+  <details><summary>אין לי רעיון מדויק, אפשר להתחיל?</summary><p>בטח. רוב הלקוחות מתחילים ככה. בשיחת ההיכרות נמפה יחד איפה AI באמת יחסוך לכם זמן וכסף.</p></details>
+  <details><summary>אתם יכולים לעבוד על מערכת שמישהו אחר התחיל?</summary><p>כן. נסקור קודם, ונגיד בכנות אם עדיף לתקן או לכתוב מחדש חלקים.</p></details>
+  <details><summary>אני לא טכני, אצליח להבין אתכם?</summary><p>בטח. מדברים בשפה של העסק, לא של הקוד.</p></details>
+  <details><summary>כמה זמן לוקח פרויקט?</summary><p>חילוץ קטן: ימים עד שבועיים. בנייה מלאה: 3 עד 8 שבועות, לפי היקף.</p></details>
+  <details><summary>מה עם הסודיות של המידע שלי?</summary><p>חותמים NDA, עובדים בהרשאות מינימליות, ואפשר גם פתרונות שבהם המידע לא יוצא מהארגון.</p></details>
+  <details><summary>מה אם זה לא מתאים?</summary><p>אם אין לנו מה לתרום, נגיד את זה בשיחת ההיכרות ולא תשלמו כלום.</p></details>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap center">
+  <h2>בואו נדבר על מה שאתם רוצים לבנות</h2>
+  <p class="sub">השאירו פרטים ונחזור תוך 24 שעות לשיחת היכרות חינם.</p>
+  <form id="f">
+    <input name="name" placeholder="שם מלא" required>
+    <input name="phone" placeholder="טלפון / וואטסאפ" required>
+    <input name="email" type="email" placeholder="אימייל">
+    <select name="stage"><option>מה אתם מחפשים?</option><option>לבנות מערכת / כלי AI חדש</option><option>צ'אטבוט / עוזר חכם</option><option>אוטומציה לתהליכים</option><option>לתקן / להשלים משהו קיים</option><option>ייעוץ והדרכה</option><option>עוד לא בטוח, רוצה לשמוע</option></select>
+    <textarea name="msg" placeholder="ספרו בקצרה מה אתם רוצים לבנות או לשפר"></textarea>
+    <button class="btn" type="submit">שלחו לי שיחת היכרות</button>
+  </form>
+</div></section>
+
+<footer><div class="wrap">© AI Build · בניית מערכות וכלי AI לעסקים</div></footer>
+<a class="wa" id="wa" href="#">💬 וואטסאפ</a>
+
+<script>
+// TODO: החליפו למספר ולאימייל שלכם
+const PHONE = "972542162222";
+const EMAIL = "yehiad82@gmail.com";
+const wa = (t) => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+document.getElementById("wa").href = wa("היי, ראיתי את הדף לעסקים קטנים ורוצה לשמוע איך AI יכול לעזור לעסק שלי");
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const text = `היי, אני ${d.name}\nטלפון: ${d.phone}\nאימייל: ${d.email||"-"}\nשלב: ${d.stage}\n${d.msg||""}\n[מקור: small-business]`;
+  window.open(wa(text), "_blank");
+});
+</script>
+</body>
+</html>
