@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>שאלון היכרות | AI Build</title>
+<meta name="description" content="שאלון היכרות קצר שעוזר ל-AI Build להבין את העסק שלכם לפני שמציעים משהו.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b120e;--mut:#45524b;--line:#dfe6e1;--soft:#f3f7f4;--green:#12c26d;--deep:#08783f;--mint:#e6f7ee;--dark:#07100b;--err:#c2410c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.6;min-height:100vh;
+background-image:radial-gradient(900px 420px at 85% -80px,#d6f5e4 0,transparent 70%),radial-gradient(700px 360px at -10% 110%,#e1efe8 0,transparent 70%);background-attachment:fixed}
+.top{position:sticky;top:0;z-index:5;background:rgba(243,247,244,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:780px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;direction:ltr;font-weight:900;font-size:21px}
+.logo b{color:var(--deep)}
+.logo svg{width:32px;height:32px}
+.stepno{font-size:14px;color:var(--mut);font-weight:500;white-space:nowrap}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--green));transition:width .5s ease;margin-inline-start:0}
+main{max-width:780px;margin:0 auto;padding:28px 20px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 34px 30px;box-shadow:0 1px 0 #fff inset,0 18px 40px -24px rgba(11,18,14,.25);animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kick{display:inline-block;font-size:13px;font-weight:700;color:var(--deep);background:var(--mint);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+h1{font-size:clamp(28px,5.2vw,42px);line-height:1.15;margin:0 0 14px;font-weight:900;letter-spacing:-.5px}
+h1:focus,h2:focus{outline:0}
+h1 em{font-style:normal;color:var(--deep)}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 6px;font-weight:900}
+.sub{color:var(--mut);font-size:17px;margin:0 0 26px}
+.lead{font-size:18px;color:var(--mut);margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px;padding:0;list-style:none}
+.pills li{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:500}
+.pills li b{color:var(--deep)}
+.q{padding:22px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q>label,.q>.lbl{display:block;font-weight:700;font-size:18px;margin-bottom:6px}
+.q .opt{font-weight:400;color:#7d8c84;font-size:14px;margin-inline-start:6px}
+.why{font-size:14.5px;color:var(--mut);background:var(--mint);border-inline-start:3px solid var(--green);border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.why::before{content:"למה שואלים? ";font-weight:700;color:var(--deep)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:17px;padding:13px 15px;border:1.5px solid #cfd9d3;border-radius:12px;background:#fff;color:var(--ink);transition:border .15s,box-shadow .15s}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(18,194,109,.18)}
+input[dir=ltr]{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;border:1.5px solid #cfd9d3;border-radius:99px;padding:8px 17px;font-size:16px;font-weight:500;background:#fff;transition:all .15s;cursor:pointer}
+.chip:hover span{border-color:var(--green)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 3px rgba(18,194,109,.35)}
+.chip input:checked+span::before{content:"✓ ";color:#7dffb3}
+.chip input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.scale .chip span{border-radius:12px;padding:10px 0;text-align:center;font-weight:700}
+.scale .chip input:checked+span::before{content:""}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#7d8c84;margin-top:6px}
+.err{color:var(--err);font-size:14px;font-weight:500;margin-top:6px;display:none}
+.q.bad .err{display:block}
+.q.bad input[type=text],.q.bad input[type=tel],.q.bad input[type=email],.q.bad textarea{border-color:var(--err)}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--mut);cursor:pointer}
+.consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--deep);flex:none}
+.consent a{color:var(--deep);font-weight:700}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:99px;padding:13px 30px;cursor:pointer;transition:transform .12s,box-shadow .15s,background .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--green);color:#04180d;box-shadow:0 10px 24px -10px rgba(18,194,109,.8)}
+.btn.pri:hover{transform:translateY(-1px);background:#19d479}
+.btn.ghost{background:transparent;color:var(--mut);padding-inline:14px}
+.btn.ghost:hover{color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.note{font-size:14px;color:#7d8c84;margin-top:16px}
+.done{text-align:center}
+.done .tick{width:74px;height:74px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 14px}
+.done .tick svg{width:38px;height:38px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 8px}
+.summary{text-align:right;white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;max-height:240px;overflow:auto;margin-top:18px;color:var(--mut)}
+.live{background:var(--ink);color:#7dffb3;text-align:center;font-size:13px;font-weight:700;padding:6px}
+.offer{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--mint);border:1px solid #bfe6cf;border-radius:16px;padding:18px;margin-top:22px}
+.offer span{color:var(--mut);font-size:15px}
+.foot{text-align:center;color:#7d8c84;font-size:13px;margin-top:22px}
+@media(max-width:560px){.card{padding:24px 18px}.scale{grid-template-columns:repeat(5,1fr)}.nav{flex-wrap:wrap}.btn{padding:12px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0fb862"/><stop offset="1" stop-color="#7dffb3"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="#050805"/><path d="M25 77 L50 25 L75 77" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="37" y="60" width="26" height="9" rx="4.5" fill="#fff"/><circle cx="79" cy="23" r="6.5" fill="#7dffb3"/></svg><span>AI<b>Build</b></span></div>
+    <div class="stepno" id="stepno" aria-live="polite"></div>
+  </div>
+  <div class="bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="pbi"></i></div>
+</header>
+<main><div id="root"></div>
+<input id="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p class="foot">AI Build · בונים מערכות שעובדות בשבילכם · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></p>
+</main>
+
+<script>
+/* ===== הגדרות ===== */
+// שלב א': כתובת שירות טפסים (למשל https://formsubmit.co/ajax/EMAIL או Web3Forms). ריק = כפתורי וואטסאפ/מייל.
+// שלב ב': להחליף בכתובת ה-API העצמאי. הממשק לא משתנה, רק פונקציית send למטה.
+const ENDPOINT = "https://formsubmit.co/ajax/yehiad82@gmail.com";
+// שלב ב': כתובת הקליטה של מערכת הניהול, למשל https://crm.aibuild.co.il/api/intake. כשהיא מוגדרת, היא הנתיב הראשי וה-ENDPOINT למעלה הופך לגיבוי.
+const INTAKE_URL = "https://aibuild-intake.postify-r2.workers.dev/api/intake";
+const WA = "972542162222";
+const MAIL = "yehiad82@gmail.com";
+const KEY = "aib-discovery-v2";
+const P = new URLSearchParams(location.search);
+const LIVE = P.get("live") === "1";   // מצב מילוי בשיחה: יחיעד ממלא יחד עם הלקוח
+const guest = (P.get("c") || "").slice(0, 40);
+
+/* ===== השאלון: ליבה (3 מסכים) + העמקה אופציונלית ===== */
+const S = [
+ {k:"מי אתם", t:"נעים להכיר", s:"שלוש דקות על העסק. אל תזינו כאן סיסמאות או מידע על הלקוחות שלכם, זה לא נחוץ.", q:[
+  {id:"name",l:"איך קוראים לך?",ty:"text",req:1,ph:"שם מלא"},
+  {id:"phone",l:"טלפון נייד",y:"כדי לתאם איתך פגישה ולשלוח סיכום. מבטיחים לא להתקשר ב-7 בבוקר.",ty:"tel",req:1,ph:"050-0000000",ltr:1},
+  {id:"email",l:"מייל",ty:"email",opt:1,ph:"name@company.co.il",ltr:1},
+  {id:"biz",l:"מה שם העסק ובמה הוא עוסק?",y:"משפט אחד, כמו שהיית מציג אותו למכר חדש.",ty:"text",ph:"למשל: מפעל זכוכית לבניין, 20 שנה"},
+  {id:"size",l:"כמה עובדים יש בעסק?",y:"הגודל קובע איזה פתרון מתאים.",ty:"one",o:["1–5","6–15","16–50","51–200","מעל 200"]}
+ ]},
+ {k:"איך זה עובד", t:"איך העבודה מתנהלת היום", s:"אין תשובה מושלמת. מה שקורה בפועל הוא מה שאנחנו מחפשים.", q:[
+  {id:"proc",l:"איזה תהליך הייתם הכי רוצים לשפר?",y:"נתחיל מהדבר אחד שהכי יעזור, ולא מהכל בבת אחת.",ty:"text",ph:"למשל: קבלת הזמנות והצעות מחיר"},
+  {id:"journey",l:"איך התהליך הזה מתנהל היום, מהפנייה הראשונה ועד התשלום?",y:"זו השאלה הכי חשובה בשאלון. כתבו כמו שאתם מדברים: \"מירב עונה, רושמת, מעבירה לייצור…\"",ty:"area",big:1,ph:"הלקוח מתקשר, ואז…"},
+  {id:"tools",l:"באילו תוכנות ומערכות אתם משתמשים?",y:"נבנה על מה שיש ולא נתחיל מאפס.",ty:"multi",o:["חשבשבת","פריוריטי","אקסל / שיטס","וואטסאפ","CRM","מערכת ייעודית","נייר ופנקסים","אחר"]},
+  {id:"vol",l:"בערך כמה פניות או הזמנות יש בחודש?",y:"\"לא יודע\" היא תשובה בסדר גמור. נמדוד יחד.",ty:"one",o:["עד 50","50–200","200–1,000","מעל 1,000","לא יודע"]},
+  {id:"hours",l:"כמה שעות בשבוע מושקעות בעבודה ידנית וחוזרת?",y:"אין צורך לדייק. הערכה גסה מספיקה.",ty:"one",o:["עד 5","5–15","15–30","מעל 30","לא יודע"]}
+ ]},
+ {k:"איפה כואב", t:"איפה זה כואב", s:"כאן מתחילים להבין כמה שווה לפתור. מספרים גסים עדיפים על שום מספר.", q:[
+  {id:"errfreq",l:"באיזו תדירות יש טעויות או עבודות חוזרות?",ty:"one",o:["כמעט אף פעם","פעם בחודש","כל שבוע","כל יום"]},
+  {id:"lost",l:"האם פניות או הזמנות מתפספסות או נענות באיחור?",y:"\"אין לי מושג\" היא תשובה כנה, ולעיתים היא מעידה שכדאי לבדוק.",ty:"one",o:["כמעט לא","1–5 בחודש","5–20 בחודש","מעל 20","אין לי מושג"]},
+  {id:"quote",l:"כמה זמן לוקח מהפנייה ועד שהלקוח מקבל הצעת מחיר או אישור?",ty:"one",o:["דקות","שעות","יום","כמה ימים","תלוי בהזמנה"]},
+  {id:"loss90",l:"בשלושת החודשים האחרונים: כמה כסף, להערכתך, הפסדתם או הוצאתם בגלל טעויות, עבודות חוזרות, זיכויים, הזמנות שהתפספסו או שעות נוספות?",y:"המספר הכי חשוב לנו. נפריד בהמשך בין הוצאה בפועל לבין רווח שלא נכנס. הערכה גסה מספיקה.",ty:"one",o:["עד 5,000 ₪","5,000–15,000 ₪","15,000–50,000 ₪","מעל 50,000 ₪","לא יודע"]},
+  {id:"pain",l:"עד כמה דחוף לפתור את זה?",ty:"scale",from:"לא דחוף",to:"דחוף מאוד"},
+  {id:"success",l:"איך תדעו, בעוד שלושה חודשים, שהמערכת החדשה הצליחה?",y:"נסכים מראש על מה סופרים, כדי שההצלחה תהיה מדידה ולא רק תחושה.",ty:"area",ph:"למשל: הצעות יוצאות תוך שעה, פחות טעויות במידות…"},
+  {id:"budget",l:"איזה סדר גודל של תקציב אתם שוקלים לפתרון?",y:"כדי להציע משהו שמתאים לכם ולא לחלום של מישהו אחר. מותר לדלג.",ty:"one",opt:1,o:["עד 15,000 ₪","15,000–30,000 ₪","30,000–60,000 ₪","מעל 60,000 ₪","לא יודע, נבנה ביחד"]},
+  {id:"how",l:"איך הכי נוח שנחזור אליכם?",ty:"one",opt:1,o:["וואטסאפ","שיחת טלפון","מייל"]},
+  {id:"consent",ty:"consent",req:1}
+ ]}
+];
+const DEEP={k:"העמקה",t:"עוד קצת, ונגיע מוכנים",s:"הכל כאן רשות. כל תשובה חוסכת לנו שאלה בפגישה.",q:[
+  {id:"acct",l:"אם יש חשבשבת: באיזו גרסה?",y:"זה קובע איך מתחברים אליה. אם אתם לא יודעים, מנהלת החשבונות כנראה כן. מותר לשאול ולחזור אלינו.",ty:"one",opt:1,o:["בענן","מותקנת במשרד או בשרת","לא יודע"],when:a=>(a.tools||[]).includes("חשבשבת")},
+  {id:"integ",l:"האם כבר יש חיבורים בין המערכות שלכם?",y:"אם מישהו כבר חיבר משהו, נרצה לדעת לפני שנשנה.",ty:"one",opt:1,o:["כן","לא","לא יודע"]},
+  {id:"store",l:"איפה נשמר המידע על הזמנות ולקוחות?",y:"זיכרון של עובד הוא מערכת מצוינת, עד שהעובד יוצא לחופשה.",ty:"multi",opt:1,o:["אקסל / שיטס","נייר","מערכת ייעודית","וואטסאפ וזיכרון","חשבשבת"]},
+  {id:"tried",l:"ניסיתם בעבר להקל על זה עם תוכנה או אוטומציה? איך הלך?",y:"ניסיון קודם הוא מידע שימושי, בלי שיפוט.",ty:"area",opt:1},
+  {id:"users",l:"כמה אנשים יעבדו עם המערכת, ובאילו מכשירים?",y:"משפיע על הרשאות ועל העיצוב.",ty:"text",opt:1,ph:"למשל: 6 במשרד, 3 בשטח עם טאבלט"},
+  {id:"sens",l:"איזה מידע רגיש יהיה במערכת?",y:"כדי לתכנן הרשאות ואבטחה מההתחלה.",ty:"multi",opt:1,o:["פרטי לקוחות","מחירים ועלויות","מידע כספי","מידע אישי רגיש","אין מידע רגיש"]},
+  {id:"worry",l:"מה מדאיג אתכם בשילוב בינה מלאכותית בעסק?",y:"חשוב לנו לדעת, ונבנה לפי זה.",ty:"multi",opt:1,o:["שה-AI יטעה","פרטיות","שהעובדים לא ישתמשו","המחיר","תלות בספק אחד","לא מודאג"]},
+  {id:"deciders",l:"מי עוד צריך להיות בהחלטה?",y:"נזמין גם אותם לפגישה הבאה.",ty:"text",opt:1,ph:"למשל: השותף, מנהלת החשבונות"}
+]};
+const ALL=[...S,DEEP];
+const NC=S.length;                // מסכי ליבה: 1..NC
+const ST_DONE=NC+1, ST_DEEP=NC+2, ST_DONE2=NC+3;
+
+/* ===== מצב ===== */
+let A={}, step=LIVE?1:0, ref="", okSent=false;
+try{if(P.get("reset")==="1")localStorage.removeItem(KEY);const d=JSON.parse(localStorage.getItem(KEY)||"{}");A=d.a||{};ref=d.r||"";if(!LIVE){step=d.s||0;if(step>=ST_DONE){if(d.ok){A={};ref="";step=0}else step=NC}}}catch(e){}
+if(!ref){ref=(Math.random().toString(36).slice(2,6)+Math.random().toString(36).slice(2,4)).toUpperCase()}
+const root=document.getElementById("root");
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,s:step,r:ref,ok:okSent}))}catch(e){}};
+const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(LIVE){const b=$("div","live","מצב שיחה · ממלאים יחד עם הלקוח · פנייה "+ref);document.body.prepend(b)}
+
+function setProgress(){
+  const p=step>=ST_DONE?100:Math.round(step/(NC+1)*100);
+  document.getElementById("pbi").style.width=p+"%";
+  document.getElementById("pb").setAttribute("aria-valuenow",p);
+  document.getElementById("stepno").textContent=(step>=1&&step<=NC)?`שלב ${step} מתוך ${NC} · ${S[step-1].k}`:step===ST_DEEP?"העמקה (רשות)":"";
+}
+
+/* ===== שליחה: ההפרדה בין הממשק לתשתית. בשלב ב' מחליפים רק את הפונקציה הזו ===== */
+async function send(kind){
+  const body=JSON.stringify({ref,kind,name:A.name||"",phone:A.phone||"",email:A.email||"",biz:A.biz||"",consent:!!A.consent,answers:A,summary:summary(kind),website:(document.getElementById("hp")||{}).value||""});
+  let ok=false;
+  if(INTAKE_URL){ // ראשי: מערכת הניהול של AI Build
+    try{const r=await fetch(INTAKE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body});ok=r.ok}catch(e){}
+  }
+  if(!ok&&ENDPOINT){ // גיבוי: שירות טפסים חיצוני
+    try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({_captcha:"false",_template:"box",_subject:`שאלון היכרות ${kind==="deep"?"(השלמה) ":""}#${ref} – ${A.biz||A.name||""}`,ref,kind,name:A.name,phone:A.phone,email:A.email||"",message:summary(kind)})});ok=r.ok}catch(e){}
+  }
+  if(!ok)throw new Error("send");
+  return true;
+}
+
+/* ===== מסך פתיחה ===== */
+function welcome(){
+  const c=$("section","card");
+  c.innerHTML=`<span class="kick">שאלון היכרות</span>
+  <h1><span id="hi"></span>לפני שמציעים משהו, <em>קודם מבינים.</em></h1>
+  <p class="lead">כל עסק עובד קצת אחרת, ופתרון טוב מתחיל בהיכרות אמיתית. התשובות שלכם יעזרו לנו להגיע לפגישה מוכנים, בלי לבזבז לכם זמן על שאלות שאפשר לפתור מראש.</p>
+  <ul class="pills"><li><b>5–7 דקות</b> של מילוי</li><li>אפשר לעצור ולחזור, <b>הכל נשמר</b></li><li>אין תשובות לא נכונות, יש רק <b>לא מדויקות</b></li></ul>
+  <div class="nav" style="border:0;padding:0;margin:0"><span></span><button class="btn pri" id="go">מתחילים ←</button></div>
+  <p class="note">מעדיפים לדבר? תתקשרו: <a href="tel:+972542162222" style="color:var(--deep);font-weight:700" dir="ltr">054-216-2222</a></p>`;
+  if(guest)c.querySelector("#hi").textContent="היי "+guest+". ";
+  c.querySelector("#go").onclick=()=>go(1);
+  return c;
+}
+
+/* ===== שאלה ===== */
+function field(q){
+  const w=$("div","q");w.dataset.id=q.id;
+  if(q.ty==="consent"){
+    const lb=$("label","consent");
+    const cb=$("input");cb.type="checkbox";cb.checked=!!A.consent;
+    cb.onchange=()=>{A.consent=cb.checked;save();w.classList.remove("bad")};
+    lb.append(cb,$("span",null,'המידע נמסר מרצוני ויועבר ל-AI Build לצורך בחינת צורכי העסק, יצירת קשר והכנת פתרון מותאם. הוא יעובד באמצעות ספקי התשתית המפורטים ב<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. אין חובה למלא את השאלון, אבל בלי פרטי קשר לא נוכל לחזור אליכם.'));
+    w.append(lb,$("div","err","סימון קטן אחד חסר, ואי אפשר להמשיך בלעדיו."));
+    return w;
+  }
+  const lab=$("label",null,esc(q.l)+(q.opt?'<span class="opt">(רשות)</span>':""));
+  lab.id="l-"+q.id;w.append(lab);
+  if(q.y)w.append($("p","why",esc(q.y)));
+  const set=v=>{A[q.id]=v;save();w.classList.remove("bad")};
+  if(["text","tel","email"].includes(q.ty)){
+    const i=$("input");i.type=q.ty;i.id="f-"+q.id;i.value=A[q.id]||"";i.placeholder=q.ph||"";
+    if(q.ltr)i.dir="ltr";if(q.ty==="tel")i.inputMode="tel";
+    i.autocomplete=q.id==="name"?"name":q.ty==="tel"?"tel":q.ty==="email"?"email":"off";
+    i.oninput=()=>set(i.value);lab.htmlFor=i.id;w.append(i);
+  }else if(q.ty==="area"){
+    const i=$("textarea");i.id="f-"+q.id;i.value=A[q.id]||"";i.placeholder=q.ph||"";if(q.big)i.style.minHeight="150px";
+    i.oninput=()=>set(i.value);lab.htmlFor=i.id;w.append(i);
+  }else{
+    const multi=q.ty==="multi",scale=q.ty==="scale";
+    const opts=scale?["1","2","3","4","5","6","7","8","9","10"]:q.o;
+    const g=$("div","chips"+(scale?" scale":""));g.setAttribute("role",multi?"group":"radiogroup");g.setAttribute("aria-labelledby","l-"+q.id);
+    opts.forEach(o=>{
+      const c=$("label","chip"),i=$("input");i.type=multi?"checkbox":"radio";i.name="n-"+q.id;i.value=o;
+      i.checked=multi?(A[q.id]||[]).includes(o):A[q.id]===o;
+      i.onchange=()=>set(multi?[...g.querySelectorAll("input:checked")].map(x=>x.value):o);
+      const s=$("span");s.innerHTML=esc(o).replace(/\d[\d,]*(?:–[\d,]+)?/g,m=>`<bdi dir="ltr">${m}</bdi>`);c.append(i,s);g.append(c);
+    });
+    w.append(g);
+    if(scale)w.append($("div","ends",`<span>${esc(q.from)}</span><span>${esc(q.to)}</span>`));
+  }
+  if(q.req)w.append($("div","err",q.ty==="tel"?"בלי טלפון קשה לחזור אליכם. מספר אחד מספיק.":"את זה נצטרך כדי להמשיך."));
+  return w;
+}
+
+/* ===== מסך שאלות ===== */
+function stepView(n){
+  const deep=n===ST_DEEP,d=deep?DEEP:S[n-1];
+  const c=$("section","card");
+  c.append($("span","kick",deep?"רשות · כ-3 דקות":`שלב ${n} מתוך ${NC}`),$("h2",null,esc(d.t)),$("p","sub",esc(d.s)));
+  d.q.filter(q=>!q.when||q.when(A)).forEach(q=>c.append(field(q)));
+  const nav=$("div","nav");
+  const back=$("button","btn ghost",deep?"דלגו על זה":"→ חזרה");back.type="button";
+  back.onclick=()=>go(deep?ST_DONE:n-1);
+  const last=n===NC||deep;
+  const next=$("button","btn pri",deep?"שליחת ההשלמה ✓":last?"סיום ושליחה ✓":"המשך ←");next.type="button";
+  next.onclick=()=>{if(validate(c,d))last?finish(deep?"deep":"core"):go(n+1)};
+  nav.append(back,next);c.append(nav);
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&!["checkbox","radio"].includes(e.target.type)){e.preventDefault();next.click()}});
+  return c;
+}
+function validate(c,d){
+  let first=null;
+  d.q.forEach(q=>{
+    if(!q.req)return;
+    const v=A[q.id];let ok=q.ty==="consent"?!!v:!!(v&&String(v).trim());
+    if(q.ty==="tel"&&ok)ok=String(v).replace(/\D/g,"").length>=9;
+    const w=c.querySelector(`[data-id="${q.id}"]`);
+    w.classList.toggle("bad",!ok);if(!ok&&!first)first=w;
+  });
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});return false}
+  return true;
+}
+
+/* ===== סיכום ושליחה ===== */
+function summary(kind){
+  const secs=kind==="deep"?[DEEP]:S;
+  let t=`שאלון היכרות${kind==="deep"?" (השלמה)":""} · פנייה #${ref}${A.biz?"\n"+A.biz:""}\n${A.name||""} · ${A.phone||""}${A.email?" · "+A.email:""}\n`;
+  secs.forEach(d=>{
+    const rows=d.q.filter(q=>q.l&&q.id!=="name"&&q.id!=="phone"&&q.id!=="email"&&q.id!=="biz"&&A[q.id]&&String(A[q.id]).length).map(q=>`• ${q.l}\n  ${Array.isArray(A[q.id])?A[q.id].join(", "):A[q.id]}`);
+    if(rows.length)t+=`\n[${d.t}]\n`+rows.join("\n")+"\n";
+  });
+  return t.trim();
+}
+async function finish(kind){
+  step=kind==="deep"?ST_DONE2:ST_DONE;save();setProgress();
+  root.replaceChildren(doneView(null,kind));window.scrollTo({top:0});
+  if(ENDPOINT||INTAKE_URL){
+    try{await send(kind);okSent=true;save();root.replaceChildren(doneView(true,kind))}
+    catch(e){root.replaceChildren(doneView(false,kind))}
+  }
+}
+function doneView(ok,kind){
+  kind=kind||(step===ST_DONE2?"deep":"core");
+  const c=$("section","card done"),txt=summary(kind);
+  const tick='<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#08783f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+  const nm=A.name?", "+esc(A.name.split(" ")[0]):"";
+  if(ok===true){
+    c.innerHTML=tick+`<h2>קיבלנו${kind==="deep"?" גם את ההשלמה":""}. תודה${nm}!</h2><p class="lead">התשובות הגיעו אלינו. נעבור עליהן ונחזור אליכם בדרך שבחרתם. מספר הפנייה שלכם: <b dir="ltr">#${ref}</b></p>`;
+  }else if(LIVE){
+    c.innerHTML=tick+`<h2>השאלון הושלם</h2><p class="lead">פנייה <b dir="ltr">#${ref}</b>. אפשר להעתיק את הסיכום ולשמור בתיק הלקוח.</p><div class="acts"><button class="btn pri" id="cp" type="button">העתקת הסיכום</button></div>`;
+  }else{
+    c.innerHTML=tick+`<h2>הכל מוכן, נשאר צעד אחד</h2><p class="lead">${ok===false?"השליחה האוטומטית לא הצליחה, אבל אפשר גם כך. ":""}בחרו איך להעביר לנו את התשובות. לוחצים, שולחים, וזהו.</p>
+    <div class="acts"><a class="btn pri" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn dark" id="ml">שליחה במייל</a><button class="btn ghost" id="cp" type="button">העתקת התשובות</button></div>`;
+    const enc=encodeURIComponent(txt);
+    c.querySelector("#wa").href=`https://wa.me/${WA}?text=${enc}`;
+    c.querySelector("#ml").href=`mailto:${MAIL}?subject=${encodeURIComponent("שאלון היכרות #"+ref+(A.biz?" – "+A.biz:""))}&body=${enc}`;
+  }
+  const cp=c.querySelector("#cp");
+  if(cp)cp.onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent="הועתק ✓"}catch(x){e.target.textContent="סמנו והעתיקו מהתיבה למטה"}};
+  if(kind==="core"){
+    const o=$("div","offer",`<b>רוצים שנגיע מוכנים עוד יותר?</b><span>כמה שאלות רשות נוספות, כ-3 דקות, על כלים, אבטחה והחלטות. אפשר גם לדלג.</span>`);
+    const b=$("button","btn dark","בשמחה, ממשיכים ←");b.type="button";b.onclick=()=>go(ST_DEEP);o.append(b);c.append(o);
+  }
+  const det=$("details");det.style.marginTop="18px";
+  const sm=$("summary",null,"מה שמילאתם");sm.style.cssText="cursor:pointer;color:var(--deep);font-weight:700";
+  const pre=$("div","summary");pre.textContent=txt;det.append(sm,pre);c.append(det);
+  const back=$("button","btn ghost","→ חזרה לעריכה");back.type="button";back.style.marginTop="14px";back.onclick=()=>go(kind==="deep"?ST_DEEP:NC);c.append(back);
+  return c;
+}
+
+/* ===== ניווט ===== */
+function go(n){
+  step=Math.max(0,n);save();setProgress();
+  root.replaceChildren(step===0?welcome():step<=NC||step===ST_DEEP?stepView(step):doneView());
+  window.scrollTo({top:0,behavior:"smooth"});
+  const h=root.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+go(step);
+</script>
+</body>
+</html>
